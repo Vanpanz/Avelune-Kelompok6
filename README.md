@@ -21,10 +21,10 @@ By combining nature-inspired aesthetics, accessible information, and practical f
 
 <h3>🏨 Resort Exploration</h3>
 
-- 🌳 <b>Resort Overview:</b> Provides an introduction to Avelune Resort and its natural surroundings.<br>
-- 🛏️ <b>Accommodation Information:</b> Allows users to explore available rooms and accommodation details.<br>
-- 🏞️ <b>Nature Experience:</b> Presents the peaceful atmosphere and natural environment surrounding the resort.<br>
-- 📖 <b>Detailed Information:</b> Provides descriptions of resort services, facilities, and experiences.<br>
+- 🌳 <b>Resort Overview:</b> Introduces Avelune Resort and highlights its concept of a peaceful nature-inspired retreat.<br>
+- 🛏️ <b>Accommodation Information:</b> Presents room descriptions, features, and essential details to help guests find suitable accommodations.<br>
+- 🏞️ <b>Nature Experience:</b> Showcases the resort's natural surroundings and relaxing atmosphere.<br>
+- 📖 <b>Resort Information:</b> Offers insights into the resort's services, experiences, and overall hospitality concept.<br>
 
 <h3>🛋️ Resort Facilities & Amenities</h3>
 
@@ -37,10 +37,28 @@ By combining nature-inspired aesthetics, accessible information, and practical f
 
 <h3>📅 Reservation Features</h3>
 
-- 📝 <b>Reservation:</b> Provides a convenient way for users to make a resort reservation.<br>
-- 🛏️ <b>Room Selection:</b> Allows users to view and select available accommodation options.<br>
-- 📋 <b>Reservation Information:</b> Displays important information related to the user's booking.<br>
-- ⚡ <b>Simple Booking Process:</b> Designed to make the reservation process easier and more efficient.<br>
+- 📝 <b>Reservation:</b> Provides a straightforward booking process for guests planning their stay.<br>
+- 🛏️ <b>Room Selection:</b> Enables users to choose accommodations based on their preferences and availability.<br>
+- 📋 <b>Reservation Information:</b> Presents essential booking details throughout the reservation process.<br>
+- ⚡ <b>Simple Booking Process:</b> Streamlines the steps required to complete a room reservation.<br>
+
+<h3>👤 User Features</h3>
+
+- 🏨 <b>Accommodation:</b> Provides access to the accommodation section, where users can browse and discover available room options.<br>
+- 🌿 <b>Amenities:</b> Allows guests to learn more about the resort's facilities and the experiences they offer.<br>
+- 📖 <b>About Us:</b> Shares the story, background, and vision behind Avelune Resort.<br>
+- 📅 <b>Book Now:</b> Provides direct access to the room booking process, allowing users to make reservations.<br>
+- 👤 <b>Profile:</b> Serves as a personal account page where users can access and manage their account information.<br>
+- 📋 <b>Reservation Details:</b> Displays individual booking information, including room details, stay dates, and reservation status through the profile page.<br>
+- 🕒 <b>Reservation History:</b> Keeps a record of previous and ongoing bookings, allowing users to review their reservation activities through their profile.<br>
+
+<h3>🔐 Admin Features</h3>
+
+- 📊 <b>Admin Dashboard:</b> Provides a centralized overview of reservation activities and room management information.<br>
+- 🛏️ <b>Room Management:</b> Organizes room and reservation records through three dedicated management pages:<br>
+  - <b>Bookings:</b> Displays room reservations submitted by users for administrative monitoring and management.<br>
+  - <b>Cancelled:</b> Contains records of cancelled reservations for easier tracking and reference.<br>
+  - <b>Available Rooms:</b> Lists accommodations currently available for guests to book.<br>
 
 <h3>💻 Platform & UI Features</h3>
 
@@ -49,8 +67,6 @@ By combining nature-inspired aesthetics, accessible information, and practical f
 - 🧭 Intuitive navigation for easier access to resort information.<br>
 - 🖼️ Visual-focused presentation to showcase the resort atmosphere and facilities.<br>
 - ✨ Consistent typography, spacing, and visual hierarchy throughout the application.<br>
-
----
 
 <h2>🎯 Application Purpose</h2>
 
