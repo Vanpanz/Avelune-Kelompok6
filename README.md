@@ -1,216 +1,164 @@
-# Avelune Resort
+<h1 align="center">🌳 Avelune Resort</h1>
 
-Avelune Resort adalah aplikasi web reservasi penginapan yang membantu calon tamu mengeksplorasi akomodasi, mengetahui fasilitas resort, dan membuat pemesanan secara mandiri. Aplikasi ini menggabungkan tampilan bertema alam dan kemewahan dengan alur autentikasi, reservasi, serta pengelolaan data yang terstruktur.
+<h2>Introduction</h2>
+<i>A Sanctuary of Tranquility, Nature, and Timeless Elegance.</i>
 
-## Masalah dan Solusi
+<br>
 
-Calon tamu sering kesulitan menemukan informasi kamar, fasilitas, serta status reservasi dalam satu platform. Avelune menyediakan satu antarmuka untuk:
+<p align="justify">
+<b>Avelune Resort</b> is a digital resort platform developed to provide guests with a convenient and immersive way to explore and experience a peaceful stay surrounded by nature. Located away from the busy urban environment, Avelune offers a tranquil retreat for guests who seek relaxation, comfort, and a closer connection with nature.
 
-- menjelajahi kamar dan fasilitas resort;
-- memilih informasi pemesanan dalam proses reservasi;
-- mengelola akun dan riwayat reservasi;
-- membantu administrator memantau, mengubah, membatalkan, dan menghapus pemesanan;
-- mengelola data kamar beserta status ketersediaannya.
+The application is designed to help users discover the resort's accommodations, facilities, activities, and services through an intuitive and visually appealing interface. Guests can explore detailed information about the resort and its facilities before planning their stay, making the decision-making and reservation process more convenient.
 
-## Fitur Utama
+Built using <b>Laravel</b> as the main web framework and supported by <b>PHP</b>, <b>MySQL</b>, <b>HTML</b>, <b>CSS</b>, and <b>JavaScript</b>, Avelune combines modern web technology with a clean and minimalist UI/UX approach.
 
-### Untuk Tamu
+By combining nature-inspired aesthetics, accessible information, and practical functionality, Avelune Resort aims to provide a seamless digital experience for guests looking for a peaceful escape from the noise and busyness of the city.
+</p>
 
-- Registrasi dan login dengan email serta password.
-- Login menggunakan akun Google ketika integrasi Google OAuth telah dikonfigurasi.
-- Melihat halaman beranda, tentang resort, akomodasi, dan daftar fasilitas.
-- Melihat detail fasilitas resort.
-- Membuat reservasi yang terhubung dengan akun yang sedang login.
-- Melihat daftar reservasi pada profil pengguna.
-- Membatalkan reservasi yang masih berstatus `pending`.
-- Logout dari sesi aplikasi.
+---
 
-### Untuk Administrator
+<h2>🚀 Features</h2>
 
-- Dashboard daftar pemesanan aktif.
-- Melihat dan mengubah detail pemesanan.
-- Menghapus pemesanan.
-- Melihat daftar reservasi yang dibatalkan.
-- Membuat, melihat, mengubah, dan menghapus data kamar.
-- Mengelola nomor kamar, nama suite, kapasitas tamu, dan status kamar.
-- Mengakses fitur admin melalui otorisasi khusus berdasarkan role pengguna.
+<h3>🏨 Resort Exploration</h3>
 
-## Teknologi
+- 🌳 <b>Resort Overview:</b> Provides an introduction to Avelune Resort and its natural surroundings.<br>
+- 🛏️ <b>Accommodation Information:</b> Allows users to explore available rooms and accommodation details.<br>
+- 🏞️ <b>Nature Experience:</b> Presents the peaceful atmosphere and natural environment surrounding the resort.<br>
+- 📖 <b>Detailed Information:</b> Provides descriptions of resort services, facilities, and experiences.<br>
 
-| Kategori | Teknologi |
-| --- | --- |
-| Backend | PHP 8.3, Laravel 13 |
-| Frontend | Blade, Tailwind CSS 4, JavaScript, Vite |
-| Database | SQLite secara default; MySQL dapat digunakan |
-| Autentikasi | Laravel Auth dan Laravel Socialite |
-| Pengujian | Pest PHP |
-| Desain UI/UX | Figma |
-| Paket manager | Composer dan npm |
+<h3>🛋️ Resort Facilities & Amenities</h3>
 
-## Struktur Proyek
+- ☕ <b>Lune Café:</b> A peaceful café offering specialty coffee, handcrafted pastries, and relaxing views surrounded by nature.<br>
+- 🌸 <b>Lunelle Spa:</b> A wellness facility offering relaxing treatments and restorative experiences inspired by natural elements.<br>
+- 🏊‍♂️ <b>Serene Pool:</b> A relaxing swimming pool surrounded by natural scenery and comfortable lounging areas.<br>
+- 🍸 <b>Solara Lounge:</b> An open-air lounge designed for guests to enjoy relaxing moments and beautiful sunset views.<br>
+- 🍽️ <b>Serene Dining:</b> A dining facility offering local and international culinary experiences using fresh seasonal ingredients.<br>
+- 🏋️‍♂️ <b>Avelune Fitness:</b> A fitness facility equipped with modern equipment and surrounded by natural views.<br>
 
-```text
-app/
-├── Http/
-│   ├── Controllers/       # Logika halaman, reservasi, autentikasi, dan admin
-│   └── Requests/          # Validasi formulir
-└── Models/                # Model User, Room, dan Reservation
+<h3>📅 Reservation Features</h3>
 
-database/
-├── migrations/            # Skema database
-├── factories/             # Data pengujian
-└── seeders/               # Seeder kamar dan akun demo
+- 📝 <b>Reservation:</b> Provides a convenient way for users to make a resort reservation.<br>
+- 🛏️ <b>Room Selection:</b> Allows users to view and select available accommodation options.<br>
+- 📋 <b>Reservation Information:</b> Displays important information related to the user's booking.<br>
+- ⚡ <b>Simple Booking Process:</b> Designed to make the reservation process easier and more efficient.<br>
 
-resources/views/
-├── Admin/                 # Tampilan dashboard admin
-├── User/                  # Tampilan area pengguna
-└── components/            # Navbar dan footer reusable
+<h3>💻 Platform & UI Features</h3>
 
-routes/web.php             # Definisi routing aplikasi
-tests/                     # Pengujian aplikasi dengan Pest
-```
+- 🎨 Clean and minimalist interface inspired by nature and luxury hospitality.<br>
+- 📱 Responsive design for a comfortable browsing experience across different screen sizes.<br>
+- 🧭 Intuitive navigation for easier access to resort information.<br>
+- 🖼️ Visual-focused presentation to showcase the resort atmosphere and facilities.<br>
+- ✨ Consistent typography, spacing, and visual hierarchy throughout the application.<br>
 
-## Relasi Data
+---
 
-- `User` memiliki banyak `Reservation`.
-- `Reservation` dimiliki oleh satu `User`.
-- `Room` menyimpan nomor kamar, nama suite, kapasitas tamu, dan status.
-- Reservasi menyimpan data tamu, kontak, kamar, tanggal check-in/check-out, jumlah tamu, catatan, dan status.
+<h2>🎯 Application Purpose</h2>
 
-## Persyaratan Sistem
+<p align="justify">
+Avelune Resort is developed to provide a digital solution for people who want to escape from the busy and noisy urban environment. The application makes it easier for potential guests to discover a peaceful resort surrounded by nature while also simplifying the process of obtaining information and making a reservation.
 
-- PHP 8.3 atau lebih baru
-- Composer
-- Node.js dan npm
-- SQLite atau MySQL
-- Ekstensi PHP yang dibutuhkan Laravel
+The platform aims to connect users with a calm and comfortable vacation experience by presenting resort information in a clear, attractive, and accessible way.
+</p>
 
-## Instalasi dan Konfigurasi
+<h3>💡 Problems Addressed</h3>
 
-### 1. Clone repository
+- 🌆 <b>Urban Fatigue:</b> People need a peaceful place to rest and escape from the noise and activities of the city.<br>
+- 🔎 <b>Limited Resort Information:</b> Potential guests may need to explore different sources to understand rooms, facilities, activities, and the resort atmosphere.<br>
+- 📅 <b>Complicated Reservation:</b> The process of finding information and making a reservation can be less practical when handled through separate platforms.<br>
+- 💭 <b>Lack of Experience Preview:</b> Guests need a clear overview of the resort environment and available experiences before making a reservation.<br>
 
-```bash
-git clone https://github.com/Vanpanz/Avelune-Kelompok6.git
-cd Avelune-Kelompok6
-```
+---
 
-### 2. Instal dependensi
+<h2>🛠️ Tech Stack</h2>
 
-```bash
-composer install
-npm install
-```
+<h3>🎨 Design</h3>
 
-### 3. Siapkan environment
+- <b>Figma</b> — Used for designing the user interface, visual layout, wireframes, and overall UI/UX experience.
 
-Salin file `.env.example` menjadi `.env`, lalu hasilkan application key:
+<h3>💻 Front-End</h3>
 
-```bash
-copy .env.example .env
-php artisan key:generate
-```
+- <b>HTML5</b> — Used to structure the web pages and application content.
+- <b>Tailwind CSS</b> — Used to style the interface and build responsive layouts efficiently.
+- <b>JavaScript</b> — Used to provide interactive functionality and dynamic behavior on the website.
 
-Secara bawaan, proyek dikonfigurasi memakai SQLite. Pastikan database SQLite tersedia:
+<h3>⚡ Back-End & Framework</h3>
 
-```bash
-type nul > database\database.sqlite
-```
+- <b>PHP</b> — Used as the main server-side programming language.
+- <b>Laravel</b> — Used as the main web framework for application structure, routing, controllers, and backend functionality.
 
-Alternatifnya, gunakan MySQL dengan mengubah pengaturan `DB_*` pada `.env`, misalnya `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD`.
+<h3>🛢️ Database</h3>
 
-### 4. Migrasi dan seeder
+- <b>MySQL</b> — Used to store and manage application data such as users, rooms, facilities, and reservation information.
 
-```bash
-php artisan migrate
-php artisan db:seed
-```
+---
 
-Seeder bawaan membuat data kamar contoh. Untuk membuat akun demo, tambahkan nilai berikut pada `.env` lalu jalankan seeder khusus:
+<h2>👥 Team Members</h2>
 
-```dotenv
-DEMO_USER_NAME="Demo User"
-DEMO_USER_EMAIL="user@example.com"
-DEMO_USER_PASSWORD="password-demo"
-DEMO_ADMIN_NAME="Demo Admin"
-DEMO_ADMIN_EMAIL="admin@example.com"
-DEMO_ADMIN_PASSWORD="password-demo"
-```
+- <b>Cherrilyn Angelica Patrizia</b> — UI/UX Design, Front-End Development, & Back-End Design<br>
+- <b>Evan Fernando Fransiskus</b>    — UI/UX Design, Front-End Development<br>
+- <b>Kaneisha Elliora</b>            — UI/UX Design, Front-End Development, & Back-End Design<br>
+- <b>Lionel Cristyan</b>             — UI/UX Design, Back-End Development<br>
 
-```bash
-php artisan db:seed --class=DatabaseSeeder
-php artisan db:seed --class=DemoAccountSeeder
-```
+---
 
-### 5. Konfigurasi Google OAuth (opsional)
+<h2>📄 License</h2>
 
-Tambahkan kredensial Google pada `.env`:
+This project is licensed under the <b>MIT License</b>.
 
-```dotenv
-GOOGLE_CLIENT_ID="client-id-google"
-GOOGLE_CLIENT_SECRET="client-secret-google"
-GOOGLE_REDIRECT_URI="${APP_URL}/auth/google/callback"
-```
+You are free to use, modify, distribute, and contribute to this project as long as the original license is included in any copies or substantial portions of the software.
 
-Pastikan URI callback Google tercantum pada Google Cloud Console.
+---
 
-### 6. Jalankan aplikasi
+<h2>📋 Requirements</h2>
 
-```bash
-npm run dev
-php artisan serve
-```
+<p>
+Before installing Avelune Resort, make sure the following software is installed on your computer:
+</p>
 
-Buka `http://localhost:8000`.
+<h3 align="left">Programming Language:</h3>
 
-Untuk menjalankan server aplikasi, antrean, dan Vite sekaligus dengan satu perintah:
+<p align="left"> 
+  <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> 
+    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" 
+    alt="html5" width="40" height="40"/> 
+  </a>
+
+  <a href="https://tailwindcss.com/" target="_blank" rel="noreferrer">
+    <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg"
+    alt="tailwindcss" width="40" height="40"/>
+ </a>
+
+  <a href="https://www.php.net" target="_blank" rel="noreferrer">
+    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" 
+    alt="php" width="40" height="40"/> 
+  </a>
+
+  <a href="https://laravel.com/" target="_blank" rel="noreferrer">
+    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/laravel/laravel-original.svg" 
+    alt="laravel" width="40" height="40"/> 
+  </a>
+
+  <a href="https://www.mysql.com/" target="_blank" rel="noreferrer"> 
+    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" 
+    alt="mysql" width="40" height="40"/> 
+  </a>
+
+  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> 
+    <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" 
+    alt="javascript" width="40" height="40"/> 
+  </a>
+
+  <a href="https://www.figma.com/" target="_blank" rel="noreferrer"> 
+    <img src="https://www.vectorlogo.zone/logos/figma/figma-icon.svg" 
+    alt="figma" width="40" height="40"/> 
+  </a>
+</p>
+
+---
+
+<h2>📌 Installation</h2>
+
+<h3>1. 📥 Clone the Repository</h3>
 
 ```bash
-composer run dev
-```
-
-## Penggunaan
-
-1. Daftar akun atau login melalui halaman Login.
-2. Jelajahi halaman Akomodasi, Fasilitas, dan Tentang Kami.
-3. Buka halaman Reservasi dan lengkapi data pemesanan.
-4. Lihat reservasi pada halaman Profil.
-5. Batalkan reservasi yang masih berstatus pending bila diperlukan.
-6. Admin dapat masuk dengan akun ber-role admin untuk mengelola pemesanan dan kamar.
-
-## Pengujian
-
-Jalankan pengujian aplikasi dengan:
-
-```bash
-php artisan test
-```
-
-## Kualitas dan Konvensi
-
-- Menyusun aplikasi sesuai struktur MVC Laravel.
-- Menggunakan Form Request untuk validasi input.
-- Menggunakan route model binding pada data reservasi dan kamar.
-- Membatasi fitur admin melalui Gate dan middleware autentikasi/otorisasi.
-- Membatasi request login dan login Google menggunakan throttling.
-- Menggunakan Blade components dan layout reusable untuk navigasi dan footer.
-- Menggunakan Tailwind CSS untuk tampilan responsif.
-- Mengikuti naming convention Laravel untuk model, controller, route, fungsi, dan tabel.
-
-## Kontribusi
-
-1. Buat branch baru dari `main`.
-2. Buat perubahan pada branch tersebut.
-3. Jalankan pengujian sebelum membuka Pull Request.
-4. Gunakan pesan commit yang jelas dan deskriptif.
-5. Buat Pull Request ke branch `main` untuk ditinjau.
-
-## Tim Pengembang
-
-- Cherrilyn Angelica Patrizia - UI/UX Design dan Frontend
-- Evan Fernando Fransiskus - UI/UX Design dan Frontend
-- Kaneisha Elliora - UI/UX Design, Frontend, dan Backend
-- Lionel Cristyan - UI/UX Design dan Backend
-
-## Lisensi
-
-Proyek ini menggunakan lisensi MIT. Lihat file [LICENSE](LICENSE) untuk detail lengkap.
+git clone https://github.com/your-username/avelune-resort.git
