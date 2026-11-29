@@ -172,9 +172,78 @@ Before installing Avelune Resort, make sure the following software is installed 
 
 ---
 
+
 <h2>📌 Installation</h2>
 
 <h3>1. 📥 Clone the Repository</h3>
 
 ```bash
 git clone https://github.com/your-username/avelune-resort.git
+cd avelune-resort
+```
+
+<h3>2. 📦 Install Dependencies</h3>
+
+Install the required PHP and JavaScript dependencies:
+
+```bash
+composer install
+npm install
+```
+
+<h3>3. ⚙️ Configure Environment</h3>
+
+Create the environment configuration file:
+
+```bash
+cp .env.example .env
+```
+
+Generate the Laravel application key:
+
+```bash
+php artisan key:generate
+```
+
+<h3>4. 🛢️ Configure the Database</h3>
+
+Create a MySQL database named `avelune_resort`, then configure the database credentials in the `.env` file:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=avelune_resort
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+<h3>5. 🗄️ Run Database Migrations</h3>
+
+Create the required database tables:
+
+```bash
+php artisan migrate
+```
+
+<h3>6. 🎨 Build Front-End Assets</h3>
+
+Compile the CSS and JavaScript assets:
+
+```bash
+npm run build
+```
+
+<h3>7. 🚀 Run the Application</h3>
+
+Start the Laravel development server:
+
+```bash
+php artisan serve
+```
+
+The application will be available at:
+
+```text
+http://127.0.0.1:8000
+```
