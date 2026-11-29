@@ -1,143 +1,130 @@
 <!DOCTYPE html>
-<html lang="en" class="[scroll-behavior:smooth]">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Avelune - Login</title>
 
     @vite(['resources/css/app.css'])
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
-        rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 
-<body class="[align-items:center] [background-color:#f5f3ed] [color:#294c44] [display:flex] [font-family:'Montserrat',_sans-serif] [justify-content:center] [min-height:100vh] [overflow:hidden] [position:relative] [width:100%]">
+<body class="min-h-screen bg-[#f5f3ed] font-montserrat text-[#294c44]">
+    <main class="grid min-h-screen min-[900px]:grid-cols-[1.05fr_0.95fr]">
+        <section class="relative isolate flex min-h-[410px] flex-col overflow-hidden bg-[#1c382b] px-7 py-8 text-white sm:px-10 min-[900px]:sticky min-[900px]:top-0 min-[900px]:h-screen lg:px-14 lg:py-12">
+            <img
+                src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1800&q=90"
+                alt=""
+                fetchpriority="high"
+                class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+            >
+            <div class="absolute inset-0 -z-10 bg-gradient-to-br from-black/50 via-[#1c382b]/35 to-[#1c382b]/80"></div>
 
-    <!-- Background -->
-    <div class="[background-image:linear-gradient(_rgba(0,_0,_0,_0.25),_rgba(0,_0,_0,_0.25)_),_url('/images/login-bg.jpg')] [background-position:center] [background-size:cover] [inset:0] [position:fixed] [z-index:-2]"></div>
+            <a href="{{ route('home') }}" aria-label="Avelune home" class="relative z-10 inline-flex w-fit flex-col text-white transition-opacity hover:opacity-80">
+                <span class="font-playfair text-3xl font-semibold tracking-[0.2em]">AVELUNE</span>
+                <span class="mt-1 text-[10px] font-medium tracking-[0.28em] text-white/75">A PRIVATE RETREAT</span>
+            </a>
 
-    <!-- Avelune Logo -->
-    <div class="[color:white] [left:45px] [position:fixed] [top:40px] [z-index:5]">
-        <div class="[height:38px] [left:5px] [position:absolute] [top:-28px] [width:185px]"><div class='[background-color:white] [content:""] [height:1px] [left:5px] [position:absolute] [top:28px] [transform-origin:left_center] [transform:rotate(-27deg)] [width:70px]'></div><div class='[background-color:white] [content:""] [height:1px] [left:65px] [position:absolute] [top:0] [transform-origin:left_center] [transform:rotate(32deg)] [width:65px]'></div><span class="[background-color:white] [height:1px] [left:115px] [position:absolute] [top:23px] [transform:rotate(27deg)] [width:85px]"></span>
-        </div>
+            <div class="relative z-10 my-auto max-w-xl py-10 lg:py-16">
+                <p class="mb-4 text-xs font-semibold tracking-[0.24em] text-[#e2c99e]">WELCOME TO AVELUNE</p>
+                <h1 class="font-playfair text-4xl font-medium leading-tight sm:text-5xl lg:text-6xl">
+                    A little room<br>
+                    <span class="italic text-[#e2c99e]">to slow down.</span>
+                </h1>
+                <p class="mt-5 max-w-md text-sm leading-7 text-white/85 sm:text-base">
+                    Thoughtfully designed stays, warm hospitality, and the quiet comfort of feeling at home.
+                </p>
 
-        <h1 class="[font-family:'Playfair_Display',_serif] [font-size:40px] [font-weight:600] [letter-spacing:1px]">AVELUNE</h1>
-    </div>
-
-    <!-- Login Card -->
-    <div class="[background-color:rgba(255,_255,_255,_0.97)] [border-bottom-left-radius:32px] [border-bottom-right-radius:32px] [border-top-left-radius:32px] [border-top-right-radius:32px] [box-shadow:0_20px_60px_rgba(0,_0,_0,_0.15)] [display:flex] [flex-direction:column] [margin-top:15px] [min-height:875px] [padding-bottom:50px] [padding-left:69px] [padding-right:69px] [padding-top:35px] [width:665px]">
-
-        <div class="[margin-bottom:32px] [text-align:center]">
-            <h2 class="[color:#294c44] [font-family:'Montserrat',_sans-serif] [font-size:46px] [font-weight:400] [letter-spacing:-1.5px] [margin-bottom:8px]">WELCOME BACK</h2>
-
-            <p class="[color:#294c44] [font-size:21px] [font-weight:400] [letter-spacing:1px]">
-                Sign in to continue your Avelune journey
-            </p>
-        </div>
-
-        <form method="POST" action="{{ route('login') }}">
-            @csrf
-
-            <!-- Email -->
-            <div class="[margin-bottom:1rem] [position:relative]">
-
-                <label for="email" class="[display:block] [font-size:15px] [line-height:1.45] [margin-bottom:9px] [margin-left:2px]">
-                    EMAIL ADDRESS
-                </label>
-
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value="{{ old('email') }}"
-                    required
-                    autocomplete="email"
-                    class="h-11 w-full rounded-md border border-[#555] bg-white px-3 text-sm text-[#294c44] outline-none transition focus:border-[#294c44] focus:ring-2 focus:ring-[#294c44]/20"
-                >
-
-                @error('email')
-                    <span class="mt-1 block text-xs text-red-600">
-                        {{ $message }}
-                    </span>
-                @enderror
-
+                <div class="mt-8 flex flex-wrap gap-3 text-xs text-white/90">
+                    <span class="rounded-full border border-white/30 bg-white/10 px-4 py-2">Rest, reimagined</span>
+                    <span class="rounded-full border border-white/30 bg-white/10 px-4 py-2">Nature nearby</span>
+                    <span class="rounded-full border border-white/30 bg-white/10 px-4 py-2">Made for you</span>
+                </div>
             </div>
 
-            <!-- Password -->
-            <div class="password-group [margin-bottom:1rem] [position:relative]">
+            <p class="relative z-10 hidden text-xs tracking-wide text-white/70 min-[900px]:block">Avelune — find your own pace.</p>
+        </section>
 
-                <label for="password" class="[display:block] [font-size:15px] [line-height:1.45] [margin-bottom:9px] [margin-left:2px]">
-                    PASSWORD
-                </label>
+        <section class="flex items-center justify-center px-5 py-10 sm:px-8 sm:py-14 lg:px-12">
+            <div class="w-full max-w-[460px] rounded-3xl border border-[#e6e3da] bg-white p-7 shadow-[0_24px_70px_rgba(27,54,45,0.08)] sm:p-10">
+                <div class="mb-8">
+                    <p class="mb-2 text-xs font-semibold tracking-[0.2em] text-[#a7793f]">YOUR STAY, YOUR WAY</p>
+                    <h2 class="font-playfair text-4xl font-medium text-[#294c44] sm:text-[42px]">Welcome back</h2>
+                    <p class="mt-2 text-sm leading-6 text-[#687870]">Sign in to continue your Avelune journey.</p>
+                </div>
 
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    required
-                    autocomplete="current-password"
-                    class="h-11 w-full rounded-md border border-[#555] bg-white px-3 text-sm text-[#294c44] outline-none transition focus:border-[#294c44] focus:ring-2 focus:ring-[#294c44]/20"
-                >
+                <form method="POST" action="{{ route('login.store') }}" class="space-y-5">
+                    @csrf
 
-                <a href="#" class="forgot-password [color:inherit] [text-decoration:none]">
-                    FORGET PASSWORD?
+                    <div>
+                        <label for="email" class="mb-2 block text-xs font-semibold tracking-[0.08em] text-[#344b42]">EMAIL ADDRESS</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ old('email') }}"
+                            placeholder="you@example.com"
+                            required
+                            autocomplete="email"
+                            class="h-12 w-full rounded-xl border border-[#d8ded8] bg-[#fbfcfa] px-4 text-sm text-[#294c44] outline-none transition placeholder:text-[#9aa59f] focus:border-[#52766a] focus:bg-white focus:ring-4 focus:ring-[#294c44]/10"
+                        >
+                        @error('email')
+                            <span class="mt-2 block text-xs text-red-600">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label for="password" class="mb-2 block text-xs font-semibold tracking-[0.08em] text-[#344b42]">PASSWORD</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                            autocomplete="current-password"
+                            class="h-12 w-full rounded-xl border border-[#d8ded8] bg-[#fbfcfa] px-4 text-sm text-[#294c44] outline-none transition placeholder:text-[#9aa59f] focus:border-[#52766a] focus:bg-white focus:ring-4 focus:ring-[#294c44]/10"
+                        >
+                        @error('password')
+                            <span class="mt-2 block text-xs text-red-600">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <button type="submit" class="flex h-12 w-full items-center justify-center rounded-xl bg-[#294c44] text-sm font-semibold tracking-[0.08em] text-white transition hover:bg-[#1c382b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#294c44]">
+                        SIGN IN
+                    </button>
+                </form>
+
+                @error('google')
+                    <p role="alert" class="mt-4 text-center text-sm text-red-600">{{ $message }}</p>
+                @enderror
+
+                <div class="my-6 flex items-center gap-4 text-xs text-[#87918b]">
+                    <span class="h-px flex-1 bg-[#e3e7e2]"></span>
+                    <span>or continue with</span>
+                    <span class="h-px flex-1 bg-[#e3e7e2]"></span>
+                </div>
+
+                <a href="{{ route('google.redirect') }}" aria-label="Continue with Google" class="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-[#d8ded8] bg-white text-sm font-medium text-[#344b42] transition hover:bg-[#f8faf8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#294c44]">
+                    <svg aria-hidden="true" viewBox="0 0 48 48" class="h-5 w-5">
+                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z" transform="translate(0 4)"/>
+                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.73 7.18l7.62 5.91c4.45-4.11 7.15-10.16 7.15-17.56Z" transform="translate(0 4)"/>
+                        <path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a23.9 23.9 0 0 0 0 21.56l7.98-6.19Z" transform="translate(0 4)"/>
+                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.62-5.91c-2.12 1.42-4.83 2.27-8.28 2.27-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z" transform="translate(0 -4)"/>
+                    </svg>
+                    Continue with Google
                 </a>
 
-                @error('password')
-                    <span class="mt-1 block text-xs text-red-600">
-                        {{ $message }}
-                    </span>
-                @enderror
-
+                <p class="mt-8 text-center text-sm text-[#687870]">
+                    Don't have an account?
+                    <a href="{{ route('register') }}" class="ml-1 font-semibold text-[#a7793f] underline-offset-4 hover:underline">Create one</a>
+                </p>
             </div>
-
-            <!-- Login Button -->
-            <button type="submit" class="h-10 w-full bg-[#294c44] text-lg font-medium text-white transition hover:bg-[#1c382b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#294c44]">
-                LOG IN
-            </button>
-
-        </form>
-
-        @error('google')
-            <p role="alert" class="mt-4 text-center text-sm text-red-600">
-                {{ $message }}
-            </p>
-        @enderror
-
-        <!-- Divider -->
-        <div class="my-5 flex items-center gap-4 text-xs text-[#60746e]">
-            <span class="h-px flex-1 bg-gray-400"></span>
-            <p>or continue with</p>
-            <span class="h-px flex-1 bg-gray-400"></span>
-        </div>
-
-        <!-- Social Login -->
-        <div class="flex flex-col gap-4 px-1">
-            <a href="{{ route('google.redirect') }}" aria-label="Continue with Google" class="flex h-10 w-full items-center justify-center border border-[#80918b] bg-white text-sm font-medium text-[#294c44] transition hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#294c44]">
-                <span>Continue with Google</span>
-            </a>
-
-            <button type="button" aria-label="Continue with Apple" class="h-10 w-full border border-[#80918b] bg-white transition hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#294c44]">
-            </button>
-        </div>
-
-        <!-- Register -->
-        <div class="mt-8 text-center text-xs text-[#294c44]">
-            Don't have an account?
-
-            <a href="{{ route('register') }}" class="[color:inherit] [text-decoration:none]">
-                Sign up
-            </a>
-        </div>
-
+        </section>
     </main>
-
 </body>
 
 </html>

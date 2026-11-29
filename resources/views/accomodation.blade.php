@@ -92,7 +92,7 @@
                             <span>□ 55 m²</span>
                             <span>⌁ Wi-Fi</span>
                         </div>
-                        <a href="{{ route('reservation') }}" class="ml-auto mt-4 block w-24 bg-[#254d47] px-2 py-2 text-center text-[10px] text-white transition hover:bg-[#1b3834]">BOOK NOW</a>
+                        <a href="{{ auth()->check() ? route('reservation', ['room' => 'Mistwood Suite']) : route('login') }}" class="ml-auto mt-4 block w-24 bg-[#254d47] px-2 py-2 text-center text-[10px] text-white transition hover:bg-[#1b3834]">BOOK NOW</a>
                     </div>
                 </article>
 
@@ -113,7 +113,7 @@
                             <span>□ 45 m²</span>
                             <span>⌁ Wi-Fi</span>
                         </div>
-                        <a href="{{ route('reservation') }}" class="ml-auto mt-4 block w-24 bg-[#254d47] px-2 py-2 text-center text-[10px] text-white transition hover:bg-[#1b3834]">BOOK NOW</a>
+                        <a href="{{ auth()->check() ? route('reservation', ['room' => 'Willowmere Suite']) : route('login') }}" class="ml-auto mt-4 block w-24 bg-[#254d47] px-2 py-2 text-center text-[10px] text-white transition hover:bg-[#1b3834]">BOOK NOW</a>
                     </div>
                 </article>
 

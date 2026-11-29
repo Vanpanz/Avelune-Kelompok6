@@ -20,6 +20,19 @@ return [
         'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
     ],
 
+    'demo_accounts' => [
+        'user' => [
+            'name' => env('DEMO_USER_NAME', 'Demo User'),
+            'email' => env('DEMO_USER_EMAIL'),
+            'password' => env('DEMO_USER_PASSWORD'),
+        ],
+        'admin' => [
+            'name' => env('DEMO_ADMIN_NAME', 'Demo Admin'),
+            'email' => env('DEMO_ADMIN_EMAIL'),
+            'password' => env('DEMO_ADMIN_PASSWORD'),
+        ],
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Authentication Guards

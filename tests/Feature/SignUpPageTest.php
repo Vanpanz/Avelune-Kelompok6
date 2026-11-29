@@ -15,7 +15,7 @@ test('the login page links to the sign up page', function () {
     $this->get(route('login'))
         ->assertSuccessful()
         ->assertSee(route('register'))
-        ->assertSee('Sign up')
+        ->assertSee('Create one')
         ->assertSee('Continue with Google')
         ->assertDontSee('>G</span>', false);
 });

@@ -13,7 +13,7 @@ class UserController extends Controller
 
     public function accommodation(): View
     {
-        return view('User.accommodation');
+        return view('accomodation');
     }
 
     public function amenities(): View
@@ -33,7 +33,13 @@ class UserController extends Controller
 
     public function profiles(): View
     {
-        return view('User.profile');
+        $reservations = auth()->user()
+            ->reservations()
+            ->where('status', '!=', 'cancelled')
+            ->latest()
+            ->get();
+
+        return view('profile', compact('reservations'));
     }
 
     public function amenitiesDetail(string $name): View

@@ -17,5 +17,11 @@
         </a>
     </nav>
 
-    <span class="shrink-0 text-lg font-bold tracking-[0.2em] md:text-xl">AVELUNE</span>
+    <div class="flex shrink-0 items-center gap-5">
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="text-sm text-gray-200 transition-colors hover:text-white">Log out</button>
+        </form>
+        <span class="text-lg font-bold tracking-[0.2em] md:text-xl">AVELUNE</span>
+    </div>
 </header>

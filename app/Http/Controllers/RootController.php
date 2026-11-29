@@ -13,6 +13,6 @@ class RootController extends Controller
 
     public function login(): View
     {
-        return view('login');
+        return view('User.login');
     }
 }
