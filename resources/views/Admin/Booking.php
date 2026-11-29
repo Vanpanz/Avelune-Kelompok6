@@ -61,37 +61,6 @@
     <!-- White Card Container for Table & Filters -->
     <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
       
-      <!-- Filters and Search Bar -->
-      <div class="flex flex-wrap items-center gap-4 mb-6">
-        <!-- Search Input -->
-        <div class="relative flex-1 min-w-[200px] max-w-xs">
-          <input 
-            type="text" 
-            placeholder="search..." 
-            class="w-full pl-3 pr-10 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#2D4A43]"
-          />
-          <i class="fa-solid fa-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-        </div>
-
-        <!-- Filter Button -->
-        <button class="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-700 hover:bg-gray-50 transition">
-          <i class="fa-solid fa-filter text-xs text-gray-500"></i>
-          <span>Filter</span>
-          <i class="fa-solid fa-chevron-down text-xs text-gray-400 ml-1"></i>
-        </button>
-
-        <!-- Date Range Picker Input -->
-        <div class="relative min-w-[200px]">
-          <input 
-            type="text" 
-            placeholder="Select date range..." 
-            class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#2D4A43]"
-            onfocus="(this.type='date')"
-          />
-          <i class="fa-regular fa-calendar absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-        </div>
-      </div>
-
       <!-- Data Table -->
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs border-collapse">

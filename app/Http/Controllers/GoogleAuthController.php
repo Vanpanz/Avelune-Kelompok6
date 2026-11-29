@@ -54,6 +54,6 @@ class GoogleAuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('home');
+        return redirect()->route($user->isAdmin() ? 'admin.bookings' : 'home');
     }
 }

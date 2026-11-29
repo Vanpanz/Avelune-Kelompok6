@@ -98,6 +98,7 @@
 
             <form method="POST" action="{{ route('reservation.store') }}" class="bg-[#223830] p-6 text-white">
                 @csrf
+                <input type="hidden" name="room_name" value="{{ request('room', 'Mistwood Suite') }}">
                 <div class="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2">
                     <div>
                         <label for="guest_name" class="mb-1 block text-xs font-semibold tracking-wide">Name:</label>

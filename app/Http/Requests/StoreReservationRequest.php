@@ -23,6 +23,7 @@ class StoreReservationRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'room_name' => ['required', 'string', 'max:255'],
             'guest_name' => ['required', 'string', 'max:255'],
             'contact' => ['required', 'string', 'max:255'],
             'check_in' => ['required', 'date', 'after_or_equal:today'],

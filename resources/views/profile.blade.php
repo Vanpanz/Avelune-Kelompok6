@@ -44,7 +44,7 @@
                         <div class="grid w-full grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
                             <div class="flex flex-col">
                                 <span class="text-xs font-semibold uppercase tracking-[0.05em] text-[#b58950]">FULL NAME</span>
-                                <p class="m-0 text-sm font-medium text-[#2B463F]">Zhang Zhen Yuan</p>
+                                <p class="m-0 text-sm font-medium text-[#2B463F]">{{ auth()->user()->name }}</p>
                             </div>
 
                             <div class="flex flex-col">
@@ -59,7 +59,7 @@
 
                             <div class="flex flex-col">
                                 <span class="text-xs font-semibold uppercase tracking-[0.05em] text-[#b58950]">EMAIL</span>
-                                <p class="m-0 text-sm font-medium text-[#2B463F]">epepprohengker145@gmail.com</p>
+                                <p class="m-0 text-sm font-medium text-[#2B463F]">{{ auth()->user()->email }}</p>
                             </div>
                         </div>
                     </div>
@@ -68,75 +68,45 @@
                 <section class="flex flex-col gap-4">
                     <h2 class="m-0 text-2xl font-bold tracking-[0.025em] text-[#223830]">Reservation</h2>
 
-                    <div class="flex flex-col justify-between gap-4 bg-white p-6 shadow-sm md:flex-row md:items-end">
-                        <div class="flex w-full flex-col gap-5 sm:flex-row sm:items-start">
-                            <div class="h-36 w-full shrink-0 overflow-hidden rounded-sm sm:w-56">
-                                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80"
-                                    alt="Evermist Suite" class="h-full w-full object-cover">
-                            </div>
+                    @if (session('success'))
+                        <p class="bg-green-100 p-4 text-sm text-green-800">{{ session('success') }}</p>
+                    @endif
 
-                            <div class="flex flex-col gap-[0.35rem]">
-                                <h3 class="m-0 mb-[0.1rem] font-montserrat text-[1.35rem] font-black uppercase tracking-[0.05em] text-[#b58950]">EVERMIST SUITE</h3>
-                                <div class="flex flex-col gap-[0.4rem] font-montserrat text-xs font-semibold tracking-[0.05em] text-[#2B463F] [&>p]:m-0 [&>p]:leading-[1.4] [&_strong]:font-[550]">
-                                    <p><strong>Date:</strong> 26/09/2026 - 30/09/2026</p>
-                                    <p><strong>Status:</strong> Payed CASH no Utang, ORKAY BOS</p>
-                                    <p><strong>Note:</strong> saya mau 10, mksh.</p>
-                                    <p><strong>TOTAL:</strong> 50.000 robux pending 3 hari</p>
+                    @forelse ($reservations as $reservation)
+                        <div class="flex flex-col justify-between gap-4 bg-white p-6 shadow-sm md:flex-row md:items-end">
+                            <div class="flex w-full flex-col gap-5 sm:flex-row sm:items-start">
+                                <div class="h-36 w-full shrink-0 overflow-hidden rounded-sm sm:w-56">
+                                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80"
+                                        alt="{{ $reservation->room_name }}" class="h-full w-full object-cover">
+                                </div>
+
+                                <div class="flex flex-col gap-[0.35rem]">
+                                    <h3 class="m-0 mb-[0.1rem] font-montserrat text-[1.35rem] font-black uppercase tracking-[0.05em] text-[#b58950]">{{ $reservation->room_name }}</h3>
+                                    <div class="flex flex-col gap-[0.4rem] font-montserrat text-xs font-semibold tracking-[0.05em] text-[#2B463F] [&>p]:m-0 [&>p]:leading-[1.4] [&_strong]:font-[550]">
+                                        <p><strong>Date:</strong> {{ $reservation->check_in->format('d/m/Y') }} - {{ $reservation->check_out->format('d/m/Y') }}</p>
+                                        <p><strong>Status:</strong> {{ ucfirst($reservation->status) }}</p>
+                                        <p><strong>Guest Name:</strong> {{ $reservation->guest_name }}</p>
+                                        <p><strong>Contact:</strong> {{ $reservation->contact }}</p>
+                                        <p><strong>Guests:</strong> {{ $reservation->guest_count }}</p>
+                                        <p><strong>Note:</strong> {{ $reservation->notes ?: '-' }}</p>
+                                    </div>
                                 </div>
                             </div>
+                            @if ($reservation->status === 'pending')
+                                <form method="POST" action="{{ route('reservation.cancel', $reservation) }}" onsubmit="return confirm('Cancel this reservation?')">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="bg-red-700 px-5 py-2 text-xs font-semibold tracking-wide text-white transition hover:bg-red-800">
+                                        CANCEL RESERVATION
+                                    </button>
+                                </form>
+                            @endif
                         </div>
-
-                        <div class="flex w-full justify-end md:w-auto">
-                            <a href="{{ url('/profiles/1') }}" class="inline-block bg-[#b58950] px-6 py-2 text-xs font-semibold tracking-[0.05em] text-white transition-colors duration-200 hover:bg-[#98703e]">Details</a>
+                    @empty
+                        <div class="bg-white p-6 text-sm text-[#60746e] shadow-sm">
+                            Belum ada reservasi. Lakukan pemesanan melalui halaman Accommodation.
                         </div>
-                    </div>
-
-                    <div class="flex flex-col justify-between gap-4 bg-white p-6 shadow-sm md:flex-row md:items-end">
-                        <div class="flex w-full flex-col gap-5 sm:flex-row sm:items-start">
-                            <div class="h-36 w-full shrink-0 overflow-hidden rounded-sm sm:w-56">
-                                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80"
-                                    alt="Willowmere Suite" class="h-full w-full object-cover">
-                            </div>
-
-                            <div class="flex flex-col gap-[0.35rem]">
-                                <h3 class="m-0 mb-[0.1rem] font-montserrat text-[1.35rem] font-black uppercase tracking-[0.05em] text-[#b58950]">WILLOWMERE SUITE</h3>
-                                <div class="flex flex-col gap-[0.4rem] font-montserrat text-xs font-semibold tracking-[0.05em] text-[#2B463F] [&>p]:m-0 [&>p]:leading-[1.4] [&_strong]:font-[550]">
-                                    <p><strong>Date:</strong> 20/11/2028 - 31/11/2028</p>
-                                    <p><strong>Status:</strong> Pending, tunggu ada pacar</p>
-                                    <p><strong>Note:</strong> buat apa kasur dua kalo sayanya sendirian.</p>
-                                    <p><strong>TOTAL:</strong> 100.000 diamond epep</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flex w-full justify-end md:w-auto">
-                           <a href="{{ url('/profiles/2') }}" class="inline-block bg-[#b58950] px-6 py-2 text-xs font-semibold tracking-[0.05em] text-white transition-colors duration-200 hover:bg-[#98703e]">Details</a>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col justify-between gap-4 bg-white p-6 shadow-sm md:flex-row md:items-end">
-                        <div class="flex w-full flex-col gap-5 sm:flex-row sm:items-start">
-                            <div class="h-36 w-full shrink-0 overflow-hidden rounded-sm sm:w-56">
-                                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80"
-                                    alt="Mistwood Suite" class="h-full w-full object-cover">
-                            </div>
-
-                            <div class="flex flex-col gap-[0.35rem]">
-                                <h3 class="m-0 mb-[0.1rem] font-montserrat text-[1.35rem] font-black uppercase tracking-[0.05em] text-[#b58950]">MISTWOOD SUITE</h3>
-                                <div class="flex flex-col gap-[0.4rem] font-montserrat text-xs font-semibold tracking-[0.05em] text-[#2B463F] [&>p]:m-0 [&>p]:leading-[1.4] [&_strong]:font-[550]">
-                                    <p><strong>Date:</strong> 29/02/2026 - 31/02/2026</p>
-                                    <p><strong>Status:</strong> Udh nginep bro</p>
-                                    <p><strong>Note:</strong> mantap, alamnya ngalam banget, sesuai nama bngt, mistwood.
-                                    </p>
-                                    <p><strong>TOTAL:</strong> 500 robux soalnya tinggal di luar kamarnya</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flex w-full justify-end md:w-auto">
-                            <a href="{{ url('/profiles/3') }}" class="inline-block bg-[#b58950] px-6 py-2 text-xs font-semibold tracking-[0.05em] text-white transition-colors duration-200 hover:bg-[#98703e]">Details</a>
-                        </div>
-                    </div>
+                    @endforelse
 
                 </section>
 
