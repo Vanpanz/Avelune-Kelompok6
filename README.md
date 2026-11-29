@@ -21,10 +21,10 @@ By combining nature-inspired aesthetics, accessible information, and practical f
 
 <h3>🏨 Resort Exploration</h3>
 
-- 🌳 <b>Resort Overview:</b> Provides an introduction to Avelune Resort and its natural surroundings.<br>
-- 🛏️ <b>Accommodation Information:</b> Allows users to explore available rooms and accommodation details.<br>
-- 🏞️ <b>Nature Experience:</b> Presents the peaceful atmosphere and natural environment surrounding the resort.<br>
-- 📖 <b>Detailed Information:</b> Provides descriptions of resort services, facilities, and experiences.<br>
+- 🌳 <b>Resort Overview:</b> Introduces Avelune Resort and highlights its concept of a peaceful nature-inspired retreat.<br>
+- 🛏️ <b>Accommodation Information:</b> Presents room descriptions, features, and essential details to help guests find suitable accommodations.<br>
+- 🏞️ <b>Nature Experience:</b> Showcases the resort's natural surroundings and relaxing atmosphere.<br>
+- 📖 <b>Resort Information:</b> Offers insights into the resort's services, experiences, and overall hospitality concept.<br>
 
 <h3>🛋️ Resort Facilities & Amenities</h3>
 
@@ -37,10 +37,28 @@ By combining nature-inspired aesthetics, accessible information, and practical f
 
 <h3>📅 Reservation Features</h3>
 
-- 📝 <b>Reservation:</b> Provides a convenient way for users to make a resort reservation.<br>
-- 🛏️ <b>Room Selection:</b> Allows users to view and select available accommodation options.<br>
-- 📋 <b>Reservation Information:</b> Displays important information related to the user's booking.<br>
-- ⚡ <b>Simple Booking Process:</b> Designed to make the reservation process easier and more efficient.<br>
+- 📝 <b>Reservation:</b> Provides a straightforward booking process for guests planning their stay.<br>
+- 🛏️ <b>Room Selection:</b> Enables users to choose accommodations based on their preferences and availability.<br>
+- 📋 <b>Reservation Information:</b> Presents essential booking details throughout the reservation process.<br>
+- ⚡ <b>Simple Booking Process:</b> Streamlines the steps required to complete a room reservation.<br>
+
+<h3>👤 User Features</h3>
+
+- 🏨 <b>Accommodation:</b> Provides access to the accommodation section, where users can browse and discover available room options.<br>
+- 🌿 <b>Amenities:</b> Allows guests to learn more about the resort's facilities and the experiences they offer.<br>
+- 📖 <b>About Us:</b> Shares the story, background, and vision behind Avelune Resort.<br>
+- 📅 <b>Book Now:</b> Provides direct access to the room booking process, allowing users to make reservations.<br>
+- 👤 <b>Profile:</b> Serves as a personal account page where users can access and manage their account information.<br>
+- 📋 <b>Reservation Details:</b> Displays individual booking information, including room details, stay dates, and reservation status through the profile page.<br>
+- 🕒 <b>Reservation History:</b> Keeps a record of previous and ongoing bookings, allowing users to review their reservation activities through their profile.<br>
+
+<h3>🔐 Admin Features</h3>
+
+- 📊 <b>Admin Dashboard:</b> Provides a centralized overview of reservation activities and room management information.<br>
+- 🛏️ <b>Room Management:</b> Organizes room and reservation records through three dedicated management pages:<br>
+  - <b>Bookings:</b> Displays room reservations submitted by users for administrative monitoring and management.<br>
+  - <b>Cancelled:</b> Contains records of cancelled reservations for easier tracking and reference.<br>
+  - <b>Available Rooms:</b> Lists accommodations currently available for guests to book.<br>
 
 <h3>💻 Platform & UI Features</h3>
 
@@ -49,7 +67,6 @@ By combining nature-inspired aesthetics, accessible information, and practical f
 - 🧭 Intuitive navigation for easier access to resort information.<br>
 - 🖼️ Visual-focused presentation to showcase the resort atmosphere and facilities.<br>
 - ✨ Consistent typography, spacing, and visual hierarchy throughout the application.<br>
-
 ---
 
 <h2>🎯 Application Purpose</h2>
@@ -92,12 +109,60 @@ The platform aims to connect users with a calm and comfortable vacation experien
 
 ---
 
+<h2>🏗️ System Architecture</h2>
+
+<p align="justify">
+Avelune Resort is built following Laravel's <b>MVC (Model-View-Controller)</b> architectural pattern to maintain a clean separation of concerns between business logic, database management, and user interface presentation:
+</p>
+
+- <b>Models (<code>app/Models/</code>):</b> Handle database interactions and Eloquent ORM relationships for core entities such as users, rooms, and reservations.<br>
+- <b>Views (<code>resources/views/</code>):</b> Render the front-end UI using Blade templates styled with Tailwind CSS.<br>
+- <b>Controllers (<code>app/Http/Controllers/</code>):</b> Process incoming HTTP requests, validate reservation inputs, and coordinate data flow between Models and Views.<br>
+- <b>Routes (<code>routes/web.php</code>):</b> Define application endpoints for public resort pages, authenticated guest reservations, and administrative dashboards.<br>
+- <b>Database Migrations (<code>database/migrations/</code>):</b> Manage version-controlled database schemas for users, rooms, and booking records.<br>
+
+<pre>
+avelune-resort/
+├── app/
+│   ├── Http/Controllers/    # Request handling &amp; business logic (Guest &amp; Admin)
+│   └── Models/              # Eloquent database models
+├── database/
+│   ├── migrations/          # Database table schemas
+│   └── seeders/             # Initial data seeders
+├── public/                  # Compiled assets &amp; public media
+├── resources/
+│   ├── css/                 # Tailwind CSS stylesheets
+│   ├── js/                  # Front-end JavaScript interactivity
+│   └── views/               # Blade UI templates
+└── routes/
+    └── web.php              # Web route definitions
+</pre>
+
+---
+
 <h2>👥 Team Members</h2>
 
 - <b>Cherrilyn Angelica Patrizia</b> — UI/UX Design, Front-End Development, & Back-End Design<br>
 - <b>Evan Fernando Fransiskus</b>    — UI/UX Design, Front-End Development<br>
 - <b>Kaneisha Elliora</b>            — UI/UX Design, Front-End Development, & Back-End Design<br>
 - <b>Lionel Cristyan</b>             — UI/UX Design, Back-End Development<br>
+
+---
+
+<h2>🤝 Contributing</h2>
+
+<p align="justify">
+Contributions, suggestions, and improvements are welcome to help enhance Avelune Resort. If you would like to contribute to this project, please follow these steps:
+</p>
+
+1. <b>Fork</b> the repository to your GitHub account.<br>
+2. <b>Create a new branch</b> for your feature or bug fix:
+   <pre><code>git checkout -b feature/your-feature-name</code></pre>
+3. <b>Commit your changes</b> with clear and descriptive messages:
+   <pre><code>git commit -m "Add: description of your changes"</code></pre>
+4. <b>Push</b> your branch to your forked repository:
+   <pre><code>git push origin feature/your-feature-name</code></pre>
+5. Open a <b>Pull Request</b> detailing your updates for team review.<br>
 
 ---
 
@@ -156,9 +221,78 @@ Before installing Avelune Resort, make sure the following software is installed 
 
 ---
 
+
 <h2>📌 Installation</h2>
 
 <h3>1. 📥 Clone the Repository</h3>
 
-```bash
-git clone https://github.com/your-username/avelune-resort.git
+<pre><code class="language-bash">git clone https://github.com/your-username/avelune-resort.git
+cd avelune-resort</code></pre>
+
+<h3>2. 📦 Install Dependencies</h3>
+
+Install the required PHP and JavaScript dependencies:
+
+<pre><code class="language-bash">composer install
+npm install</code></pre>
+
+<h3>3. ⚙️ Configure Environment</h3>
+
+Create the environment configuration file:
+
+<pre><code class="language-bash">cp .env.example .env</code></pre>
+
+Generate the Laravel application key:
+
+<pre><code class="language-bash">php artisan key:generate</code></pre>
+
+<h3>4. 🛢️ Configure the Database</h3>
+
+Create a MySQL database named `avelune_resort`, then configure the database credentials in the `.env` file:
+
+<pre><code class="language-env">DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=avelune_resort
+DB_USERNAME=root
+DB_PASSWORD=</code></pre>
+
+<h3>5. 🗄️ Run Database Migrations</h3>
+
+Create the required database tables:
+
+<pre><code class="language-bash">php artisan migrate</code></pre>
+
+<h3>6. 🎨 Build Front-End Assets</h3>
+
+Compile the CSS and JavaScript assets:
+
+<pre><code class="language-bash">npm run build</code></pre>
+
+<h3>7. 🚀 Run the Application</h3>
+
+Start the Laravel development server:
+
+<pre><code class="language-bash">php artisan serve</code></pre>
+
+The application will be available at:
+
+<pre><code>http://127.0.0.1:8000</code></pre>
+
+---
+
+<h2>📖 Usage</h2>
+
+<h3>👤 Guest / User Flow</h3>
+
+1. Open your browser and navigate to <code>http://127.0.0.1:8000</code>.<br>
+2. Explore the resort overview, room options under <b>Accommodation</b>, facilities under <b>Amenities</b>, and resort story under <b>About Us</b>.<br>
+3. Register a new account or log in to access personalized booking features.<br>
+4. Click <b>Book Now</b>, select your preferred room and stay dates, and submit your reservation.<br>
+5. Visit the <b>Profile</b> page to view reservation details, check booking statuses, and review your reservation history.<br>
+
+<h3>🔐 Admin Flow</h3>
+
+1. Log in using an administrator account.<br>
+2. Access the <b>Admin Dashboard</b> to monitor overall booking activity and room status.<br>
+3. Manage room inventory and reservations across the <b>Bookings</b>, <b>Cancelled</b>, and <b>Available Rooms</b> sections.<br>
